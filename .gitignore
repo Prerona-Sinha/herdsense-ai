@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/.venv/
+simulator/.venv/
+.venv/
+venv/
+.pytest_cache/
+
+# Local SQLite & generated ML artifacts
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+backend/ml/artifacts/*.joblib
+backend/.env
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
