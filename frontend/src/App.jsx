@@ -6,6 +6,7 @@ import Livestock from './pages/Livestock.jsx'
 import AnimalDetail from './pages/AnimalDetail.jsx'
 import Alerts from './pages/Alerts.jsx'
 import Models from './pages/Models.jsx'
+import AdminFarmers from './pages/AdminFarmers.jsx'
 import Welcome from './pages/farmer/Welcome.jsx'
 import FarmerHome from './pages/farmer/FarmerHome.jsx'
 import { RequireAuth, RequireRole } from './auth/RequireAuth.jsx'
@@ -44,6 +45,7 @@ function AdminShell() {
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
           <Routes>
             <Route path="/admin" element={<Dashboard />} />
+            <Route path="/farmers" element={<AdminFarmers />} />
             <Route path="/livestock" element={<Livestock />} />
             <Route path="/livestock/:id" element={<AnimalDetail />} />
             <Route path="/alerts" element={<Alerts />} />

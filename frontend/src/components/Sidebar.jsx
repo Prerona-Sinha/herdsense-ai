@@ -6,11 +6,13 @@ import {
   LayoutDashboard,
   Radio,
   ShieldCheck,
+  Users,
   X,
 } from 'lucide-react'
 
 const NAV_ITEMS = [
   { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
+  { to: '/farmers', label: 'Farmers', icon: Users },
   { to: '/livestock', label: 'Livestock & Flocks', icon: Activity },
   { to: '/alerts', label: 'Alert Center', icon: AlertTriangle },
   { to: '/models', label: 'AI Models', icon: BrainCircuit },
