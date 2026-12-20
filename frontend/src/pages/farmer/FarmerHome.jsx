@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Bell, Bot, FileText, Languages, LogOut, PawPrint, PlusCircle, Siren, Stethoscope, Users, Volume2 } from 'lucide-react'
 import FarmerLayout from '../../components/farmer/FarmerLayout.jsx'
+import AddAnimal from '../../components/farmer/AddAnimal.jsx'
 import { useAuth } from '../../auth/AuthContext.jsx'
 import { LANGUAGES, t } from '../../farmer/i18n.js'
 import { speak } from '../../farmer/speech.js'
@@ -23,6 +24,8 @@ export default function FarmerHome() {
 
   const handleKey = useCallback(
     (k) => {
+      // Sub-screens such as Add animal handle their own keys.
+      if (view === 'add') return
       interacted.current = true
       setNotice('')
       if (k === '*') {
@@ -48,6 +51,10 @@ export default function FarmerHome() {
         speak(t(lang, 'pick_language'), lang)
         return
       }
+      if (k === '1') {
+        setView('add')
+        return
+      }
       if (KEYS.includes(k)) {
         const msg = t(lang, 'coming_soon')
         setNotice(msg)
@@ -67,15 +74,28 @@ export default function FarmerHome() {
 
   const name = profile?.full_name ? ', ' + profile.full_name : ''
 
+  const logoutButton = (
+    <button type='button' onClick={signOut} className='flex items-center gap-2 px-3 py-2 rounded-full bg-white/15 border border-white/25 text-sm font-semibold'>
+      <LogOut className='w-4 h-4' />
+      {t(lang, 'logout')}
+    </button>
+  )
+
+  if (view === 'add') {
+    return (
+      <FarmerLayout right={logoutButton}>
+        <AddAnimal
+          onExit={() => {
+            setView('menu')
+            speakMenu()
+          }}
+        />
+      </FarmerLayout>
+    )
+  }
+
   return (
-    <FarmerLayout
-      right={
-        <button type='button' onClick={signOut} className='flex items-center gap-2 px-3 py-2 rounded-full bg-white/15 border border-white/25 text-sm font-semibold'>
-          <LogOut className='w-4 h-4' />
-          {t(lang, 'logout')}
-        </button>
-      }
-    >
+    <FarmerLayout right={logoutButton}>
       <div className='rounded-3xl bg-white/10 border border-white/20 backdrop-blur p-5 flex flex-col gap-2'>
         <p className='text-2xl font-bold'>{t(lang, 'greet') + name}</p>
         <p className='text-lg'>{view === 'lang' ? t(lang, 'pick_language') : t(lang, 'menu_prompt')}</p>
@@ -132,7 +152,7 @@ export default function FarmerHome() {
       )}
 
       {profile?.role === 'admin' && (
-        <Link to='/' className='text-center text-emerald-200 underline'>
+        <Link to='/admin' className='text-center text-emerald-200 underline'>
           {t(lang, 'admin')}
         </Link>
       )}
