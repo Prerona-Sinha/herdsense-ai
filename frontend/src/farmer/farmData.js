@@ -29,17 +29,9 @@ export async function ensureFarm(userId) {
   return data.id
 }
 
-// Saves one group of animals (a flock) of a single species. A virtual sensor is attached automatically in the database.
-export async function addFlock({ userId, species, count }) {
-  const farmId = await ensureFarm(userId)
-  const tag = (species.slice(0, 3) + '-' + Date.now().toString(36)).toUpperCase()
-  const { error } = await supabase.from('animals').insert({
-    farm_id: farmId,
-    tag_id: tag,
-    species,
-    tracking_mode: 'flock',
-    flock_size: count,
-    registered_via: 'manual',
-  })
+// Saves `count` animals of one species. Each animal is its own record and gets its own virtual device with all sensor types.
+export async function addFlock({ species, count }) {
+  if (!supabase) throw new Error('Supabase is not configured')
+  const { error } = await supabase.rpc('add_animals', { p_species: species, p_count: count })
   if (error) throw error
 }
