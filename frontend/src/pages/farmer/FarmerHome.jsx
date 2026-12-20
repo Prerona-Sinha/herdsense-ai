@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Bell, Bot, FileText, Languages, LogOut, PawPrint, PlusCircle, Siren, Stethoscope, Users, Volume2 } from 'lucide-react'
 import FarmerLayout from '../../components/farmer/FarmerLayout.jsx'
 import AddAnimal from '../../components/farmer/AddAnimal.jsx'
+import MyAnimals from '../../components/farmer/MyAnimals.jsx'
 import { useAuth } from '../../auth/AuthContext.jsx'
 import { LANGUAGES, t } from '../../farmer/i18n.js'
 import { speak } from '../../farmer/speech.js'
@@ -24,8 +25,8 @@ export default function FarmerHome() {
 
   const handleKey = useCallback(
     (k) => {
-      // Sub-screens such as Add animal handle their own keys.
-      if (view === 'add') return
+      // Sub-screens such as Add animal and My animals handle their own keys.
+      if (view === 'add' || view === 'my') return
       interacted.current = true
       setNotice('')
       if (k === '*') {
@@ -55,6 +56,10 @@ export default function FarmerHome() {
         setView('add')
         return
       }
+      if (k === '2') {
+        setView('my')
+        return
+      }
       if (KEYS.includes(k)) {
         const msg = t(lang, 'coming_soon')
         setNotice(msg)
@@ -81,15 +86,14 @@ export default function FarmerHome() {
     </button>
   )
 
-  if (view === 'add') {
+  if (view === 'add' || view === 'my') {
+    const exit = () => {
+      setView('menu')
+      speakMenu()
+    }
     return (
       <FarmerLayout right={logoutButton}>
-        <AddAnimal
-          onExit={() => {
-            setView('menu')
-            speakMenu()
-          }}
-        />
+        {view === 'add' ? <AddAnimal onExit={exit} /> : <MyAnimals onExit={exit} />}
       </FarmerLayout>
     )
   }
