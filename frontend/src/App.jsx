@@ -9,7 +9,6 @@ import Alerts from './pages/Alerts.jsx'
 import Models from './pages/Models.jsx'
 import AdminFarmers from './pages/AdminFarmers.jsx'
 import AgentActivity from './pages/AgentActivity.jsx'
-import SalesDashboard from './pages/SalesDashboard.tsx'
 import Welcome from './pages/farmer/Welcome.jsx'
 import FarmerHome from './pages/farmer/FarmerHome.jsx'
 import { RequireAuth, RequireRole } from './auth/RequireAuth.jsx'
@@ -58,7 +57,6 @@ function AdminShell() {
               <Route path="/alerts" element={<Alerts />} />
               <Route path="/agent" element={<AgentActivity />} />
               <Route path="/models" element={<Models />} />
-              <Route path="/sales" element={<SalesDashboard />} />
             </Routes>
           </div>
         </main>
