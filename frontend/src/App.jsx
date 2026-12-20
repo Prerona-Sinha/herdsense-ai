@@ -43,7 +43,7 @@ function AdminShell() {
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
           <Routes>
-            <Route path="/" element={<Dashboard />} />
+            <Route path="/admin" element={<Dashboard />} />
             <Route path="/livestock" element={<Livestock />} />
             <Route path="/livestock/:id" element={<AnimalDetail />} />
             <Route path="/alerts" element={<Alerts />} />
@@ -58,6 +58,8 @@ function AdminShell() {
 export default function App() {
   return (
     <Routes>
+      {/* Farmer-first: the home page is the dialpad welcome screen. */}
+      <Route path="/" element={<Welcome />} />
       <Route path="/welcome" element={<Welcome />} />
       <Route
         path="/farmer"

@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
+  { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/livestock', label: 'Livestock & Flocks', icon: Activity },
   { to: '/alerts', label: 'Alert Center', icon: AlertTriangle },
   { to: '/models', label: 'AI Models', icon: BrainCircuit },
