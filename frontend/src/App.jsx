@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Sidebar from './components/Sidebar.jsx'
+import CloudShader from './components/CloudShader.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Livestock from './pages/Livestock.jsx'
 import AnimalDetail from './pages/AnimalDetail.jsx'
@@ -20,10 +21,13 @@ function AdminShell() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="relative min-h-screen flex">
+      {/* Animated sky behind the whole admin area */}
+      <CloudShader className="fixed inset-0 z-0 h-full w-full overflow-hidden" speed={1} count={6} />
+
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="relative z-10 flex-1 flex flex-col min-w-0">
         {/* Top mobile/compact header */}
         <header className="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-slate-200 px-4 sm:px-6 h-14 flex items-center justify-between lg:hidden">
           <div className="flex items-center gap-3">
@@ -43,16 +47,18 @@ function AdminShell() {
           </span>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
-          <Routes>
-            <Route path="/admin" element={<Dashboard />} />
-            <Route path="/farmers" element={<AdminFarmers />} />
-            <Route path="/livestock" element={<Livestock />} />
-            <Route path="/livestock/:id" element={<AnimalDetail />} />
-            <Route path="/alerts" element={<Alerts />} />
-            <Route path="/agent" element={<AgentActivity />} />
-            <Route path="/models" element={<Models />} />
-          </Routes>
+        <main className="flex-1 p-3 sm:p-5 lg:p-6 max-w-[1440px] w-full mx-auto">
+          <div className="rounded-3xl bg-white/70 backdrop-blur-md border border-white/60 shadow-lg p-4 sm:p-6 lg:p-8">
+            <Routes>
+              <Route path="/admin" element={<Dashboard />} />
+              <Route path="/farmers" element={<AdminFarmers />} />
+              <Route path="/livestock" element={<Livestock />} />
+              <Route path="/livestock/:id" element={<AnimalDetail />} />
+              <Route path="/alerts" element={<Alerts />} />
+              <Route path="/agent" element={<AgentActivity />} />
+              <Route path="/models" element={<Models />} />
+            </Routes>
+          </div>
         </main>
       </div>
     </div>
