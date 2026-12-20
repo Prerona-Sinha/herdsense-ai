@@ -4,6 +4,7 @@ import ScreenShell from './ScreenShell.jsx'
 import PhoneEntry from './PhoneEntry.jsx'
 import { listMembers, addMember } from '../../farmer/farmApi.js'
 import { tf } from '../../farmer/i18nFarm.js'
+import { ta } from '../../farmer/i18nAnimals.js'
 import { t } from '../../farmer/i18n.js'
 
 export default function FarmMembers({ onExit }) {
@@ -123,7 +124,7 @@ export default function FarmMembers({ onExit }) {
           </button>
         </div>
       )}
-      {mode === 'enter' && <PhoneEntry value={phone} onDelete={() => onKey('DEL')} onOk={() => onKey('OK')} busy={busy} okLabel={tf(lang, 'add_save_member')} />}
+      {mode === 'enter' && <PhoneEntry value={phone} onDelete={() => onKey('DEL')} onOk={() => onKey('OK')} busy={busy} okLabel={ta(lang, 'add_save')} />}
     </ScreenShell>
   )
 }
