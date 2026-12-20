@@ -30,8 +30,14 @@ export default function SalesDashboard(props: Partial<typeof settings> = {}) {
   const dark = usePageDark();
   const palette = PALETTES.find((p) => p === s.palette) ?? "mono";
   return (
-    <div className="min-h-screen w-full">
-      <CorbelDashboard storeName={s.storeName} ownerName={s.ownerName} palette={palette} theme={dark ? "dark" : "light"} />
+    <div className="-m-4 overflow-hidden rounded-3xl sm:-m-6 lg:-m-8">
+      <CorbelDashboard
+        className="lg:!h-[calc(100dvh-3rem)]"
+        storeName={s.storeName}
+        ownerName={s.ownerName}
+        palette={palette}
+        theme={dark ? "dark" : "light"}
+      />
     </div>
   );
 }

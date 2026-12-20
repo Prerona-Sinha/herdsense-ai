@@ -58,6 +58,7 @@ function AdminShell() {
               <Route path="/alerts" element={<Alerts />} />
               <Route path="/agent" element={<AgentActivity />} />
               <Route path="/models" element={<Models />} />
+              <Route path="/sales" element={<SalesDashboard />} />
             </Routes>
           </div>
         </main>
@@ -72,7 +73,6 @@ export default function App() {
       {/* Farmer-first: the home page is the dialpad welcome screen. */}
       <Route path="/" element={<Welcome />} />
       <Route path="/welcome" element={<Welcome />} />
-      <Route path="/sales" element={<SalesDashboard />} />
       <Route
         path="/farmer"
         element={
