@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import ALLOWED_ORIGINS
 from app.database import Base, SessionLocal, engine
-from app.routers import alerts, animals, dashboard, demo, ml_models, readings
+from app.routers import alerts, animals, dashboard, demo, me, ml_models, readings
 from app.services.anomaly_service import detector_service
 from app.species_config import SPECIES_PROFILES
 from scripts.seed_db import seed_database
@@ -52,6 +52,7 @@ app.include_router(readings.router)
 app.include_router(alerts.router)
 app.include_router(ml_models.router)
 app.include_router(demo.router)
+app.include_router(me.router)
 
 
 @app.get("/api/health", tags=["Health"])

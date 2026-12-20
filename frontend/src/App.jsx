@@ -6,9 +6,15 @@ import Livestock from './pages/Livestock.jsx'
 import AnimalDetail from './pages/AnimalDetail.jsx'
 import Alerts from './pages/Alerts.jsx'
 import Models from './pages/Models.jsx'
+import Welcome from './pages/farmer/Welcome.jsx'
+import FarmerHome from './pages/farmer/FarmerHome.jsx'
+import { RequireAuth, RequireRole } from './auth/RequireAuth.jsx'
 import { Menu, Radio } from 'lucide-react'
 
-export default function App() {
+// Set VITE_ENFORCE_ADMIN_AUTH=true to require an admin login for the existing dashboard.
+const ENFORCE_ADMIN_AUTH = import.meta.env.VITE_ENFORCE_ADMIN_AUTH === 'true'
+
+function AdminShell() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
@@ -46,5 +52,33 @@ export default function App() {
         </main>
       </div>
     </div>
+  )
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/welcome" element={<Welcome />} />
+      <Route
+        path="/farmer"
+        element={
+          <RequireAuth>
+            <FarmerHome />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/*"
+        element={
+          ENFORCE_ADMIN_AUTH ? (
+            <RequireRole roles={['admin']}>
+              <AdminShell />
+            </RequireRole>
+          ) : (
+            <AdminShell />
+          )
+        }
+      />
+    </Routes>
   )
 }
