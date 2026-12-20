@@ -3,6 +3,7 @@ import {
   Activity,
   AlertTriangle,
   BrainCircuit,
+  Bot,
   LayoutDashboard,
   Radio,
   ShieldCheck,
@@ -15,6 +16,7 @@ const NAV_ITEMS = [
   { to: '/farmers', label: 'Farmers', icon: Users },
   { to: '/livestock', label: 'Livestock & Flocks', icon: Activity },
   { to: '/alerts', label: 'Alert Center', icon: AlertTriangle },
+  { to: '/agent', label: 'AI Agent', icon: Bot },
   { to: '/models', label: 'AI Models', icon: BrainCircuit },
 ]
 
