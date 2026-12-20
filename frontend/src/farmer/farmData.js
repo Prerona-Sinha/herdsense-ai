@@ -8,16 +8,18 @@ export const SPECIES = [
   { key: '5', code: 'buffalo' },
 ]
 
+// Finds a farm where the user is owner or manager, or creates one.
 export async function ensureFarm(userId) {
   if (!supabase) throw new Error('Supabase is not configured')
-  const { data: existing, error } = await supabase
-    .from('farms')
-    .select('id')
-    .eq('owner_id', userId)
+  const { data: memberships, error } = await supabase
+    .from('farm_members')
+    .select('farm_id,member_role')
+    .eq('user_id', userId)
+    .in('member_role', ['owner', 'manager'])
     .order('created_at', { ascending: true })
     .limit(1)
   if (error) throw error
-  if (existing && existing.length > 0) return existing[0].id
+  if (memberships && memberships.length > 0) return memberships[0].farm_id
   const { data, error: insertError } = await supabase
     .from('farms')
     .insert({ owner_id: userId, name: 'My Farm' })
@@ -27,7 +29,7 @@ export async function ensureFarm(userId) {
   return data.id
 }
 
-// Saves one group of animals (a flock) of a single species.
+// Saves one group of animals (a flock) of a single species. A virtual sensor is attached automatically in the database.
 export async function addFlock({ userId, species, count }) {
   const farmId = await ensureFarm(userId)
   const tag = (species.slice(0, 3) + '-' + Date.now().toString(36)).toUpperCase()
