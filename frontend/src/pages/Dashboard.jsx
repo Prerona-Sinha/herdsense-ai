@@ -102,7 +102,7 @@ function DashboardInner() {
           <div className="flex items-center justify-between mb-3">
             <div>
               <h2 className="text-sm font-bold text-slate-900">24-hour risk score trend</h2>
-              <p className="text-xs text-slate-500">Average risk score (0 to 100) across all farms, per hour</p>
+              <p className="text-xs text-slate-500">Average risk score (0 to 100) across all farms, in 4-minute steps</p>
             </div>
             <Activity className="w-4 h-4 text-emerald-600" />
           </div>
