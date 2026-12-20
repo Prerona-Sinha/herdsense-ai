@@ -5,6 +5,12 @@ import { Bell, Bot, FileText, Languages, LogOut, PawPrint, PlusCircle, Siren, St
 import FarmerLayout from '../../components/farmer/FarmerLayout.jsx'
 import AddAnimal from '../../components/farmer/AddAnimal.jsx'
 import MyAnimals from '../../components/farmer/MyAnimals.jsx'
+import HealthCheck from '../../components/farmer/HealthCheck.jsx'
+import FarmerAlerts from '../../components/farmer/FarmerAlerts.jsx'
+import AskAI from '../../components/farmer/AskAI.jsx'
+import FarmReport from '../../components/farmer/FarmReport.jsx'
+import FarmMembers from '../../components/farmer/FarmMembers.jsx'
+import EmergencyVet from '../../components/farmer/EmergencyVet.jsx'
 import { useAuth } from '../../auth/AuthContext.jsx'
 import { LANGUAGES, t } from '../../farmer/i18n.js'
 import { speak } from '../../farmer/speech.js'
@@ -12,10 +18,21 @@ import { speak } from '../../farmer/speech.js'
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
 const ICONS = { 1: PlusCircle, 2: PawPrint, 3: Stethoscope, 4: Bell, 5: Bot, 6: FileText, 7: Users, 8: Languages, 9: Siren }
 
+const SCREENS = {
+  add: AddAnimal,
+  my: MyAnimals,
+  health: HealthCheck,
+  alerts: FarmerAlerts,
+  ai: AskAI,
+  report: FarmReport,
+  members: FarmMembers,
+  vet: EmergencyVet,
+}
+const VIEW_FOR_KEY = { 1: 'add', 2: 'my', 3: 'health', 4: 'alerts', 5: 'ai', 6: 'report', 7: 'members', 9: 'vet' }
+
 export default function FarmerHome() {
   const { lang, setLang, profile, signOut } = useAuth()
   const [view, setView] = useState('menu')
-  const [notice, setNotice] = useState('')
   const interacted = useRef(false)
 
   const speakMenu = useCallback(() => {
@@ -25,10 +42,9 @@ export default function FarmerHome() {
 
   const handleKey = useCallback(
     (k) => {
-      // Sub-screens such as Add animal and My animals handle their own keys.
-      if (view === 'add' || view === 'my') return
+      // Sub-screens handle their own keys.
+      if (SCREENS[view]) return
       interacted.current = true
-      setNotice('')
       if (k === '*') {
         if (view === 'lang') speak(t(lang, 'pick_language'), lang)
         else speakMenu()
@@ -52,19 +68,7 @@ export default function FarmerHome() {
         speak(t(lang, 'pick_language'), lang)
         return
       }
-      if (k === '1') {
-        setView('add')
-        return
-      }
-      if (k === '2') {
-        setView('my')
-        return
-      }
-      if (KEYS.includes(k)) {
-        const msg = t(lang, 'coming_soon')
-        setNotice(msg)
-        speak(msg, lang)
-      }
+      if (VIEW_FOR_KEY[k]) setView(VIEW_FOR_KEY[k])
     },
     [view, lang, setLang, speakMenu]
   )
@@ -86,14 +90,15 @@ export default function FarmerHome() {
     </button>
   )
 
-  if (view === 'add' || view === 'my') {
+  const Screen = SCREENS[view]
+  if (Screen) {
     const exit = () => {
       setView('menu')
       speakMenu()
     }
     return (
       <FarmerLayout right={logoutButton}>
-        {view === 'add' ? <AddAnimal onExit={exit} /> : <MyAnimals onExit={exit} />}
+        <Screen onExit={exit} />
       </FarmerLayout>
     )
   }
@@ -115,14 +120,6 @@ export default function FarmerHome() {
           <Volume2 className='w-5 h-5' />
           {t(lang, 'hear')}
         </button>
-        {profile && !profile.onboarding_completed && (
-          <p className='mt-2 text-amber-200 text-base'>{t(lang, 'setup_pending')}</p>
-        )}
-        {notice && (
-          <p role='status' className='mt-2 rounded-xl bg-amber-500/25 border border-amber-300/50 p-3'>
-            {notice}
-          </p>
-        )}
       </div>
 
       {view === 'menu' ? (
