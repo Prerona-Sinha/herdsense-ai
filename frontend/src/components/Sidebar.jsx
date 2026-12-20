@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   Radio,
   ShieldCheck,
+  Store,
   Users,
 } from 'lucide-react'
 import { motion } from 'framer-motion'
@@ -18,6 +19,7 @@ const NAV_ITEMS = [
   { href: '/alerts', label: 'Alert Center', icon: AlertTriangle },
   { href: '/agent', label: 'AI Agent', icon: Bot },
   { href: '/models', label: 'AI Models', icon: BrainCircuit },
+  { href: '/sales', label: 'Sales Dashboard', icon: Store },
 ]
 
 function Brand() {

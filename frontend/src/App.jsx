@@ -9,6 +9,7 @@ import Alerts from './pages/Alerts.jsx'
 import Models from './pages/Models.jsx'
 import AdminFarmers from './pages/AdminFarmers.jsx'
 import AgentActivity from './pages/AgentActivity.jsx'
+import SalesDashboard from './pages/SalesDashboard.tsx'
 import Welcome from './pages/farmer/Welcome.jsx'
 import FarmerHome from './pages/farmer/FarmerHome.jsx'
 import { RequireAuth, RequireRole } from './auth/RequireAuth.jsx'
@@ -71,6 +72,7 @@ export default function App() {
       {/* Farmer-first: the home page is the dialpad welcome screen. */}
       <Route path="/" element={<Welcome />} />
       <Route path="/welcome" element={<Welcome />} />
+      <Route path="/sales" element={<SalesDashboard />} />
       <Route
         path="/farmer"
         element={
