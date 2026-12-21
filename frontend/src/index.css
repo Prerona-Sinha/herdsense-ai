@@ -26,3 +26,48 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* ---- Overview (admin dashboard) ------------------------------------------
+   Soft glass panes, pastel tiles and hatched bars. Everything is namespaced
+   with .ov- so it cannot affect the rest of the admin area. */
+.ov-pane {
+  position: relative;
+  min-width: 0;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 24px 48px -30px rgba(28, 60, 82, 0.3);
+}
+.ov-tile { border-radius: 22px; color: #14202a; }
+.ov-sky { background: #a9d2f1; }
+.ov-mint { background: #a7e1ca; }
+.ov-lemon { background: #f1e08f; }
+.ov-coral { background: #f6b4a3; }
+.ov-dark { border-radius: 22px; color: #f3f7f8; background: radial-gradient(110% 130% at 100% 0%, rgba(142, 195, 234, 0.28), transparent 58%), linear-gradient(140deg, #1a3a34, #0f1f1c); }
+.ov-well { background: rgba(20, 32, 42, 0.07); }
+.ov-muted { color: #4c5a65; }
+.ov-faint { color: #5f6d78; }
+.ov-hatch {
+  background: repeating-linear-gradient(-45deg, rgba(20, 32, 42, 0.2) 0 2px, transparent 2px 7px), rgba(20, 32, 42, 0.05);
+}
+.ov-lens {
+  background: linear-gradient(180deg, #4b5d6a, #14202a 45%, #0b141b);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.ov-tip { background: #14202a; color: #f3f7f8; box-shadow: 0 24px 60px -18px rgba(20, 40, 56, 0.4), 0 2px 6px rgba(20, 40, 56, 0.1); }
+.ov-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 40px; padding: 0 16px; border-radius: 999px; white-space: nowrap;
+  background: rgba(255, 255, 255, 0.8); box-shadow: inset 0 0 0 1px rgba(20, 32, 42, 0.16);
+  font-size: 13.5px; font-weight: 600; color: #14202a; transition: background-color 0.2s;
+}
+.ov-btn:hover { background: #fff; }
+.ov-btn:disabled { opacity: 0.6; }
+.ov-btn-ink { background: #14202a; color: #f3f7f8; box-shadow: none; }
+.ov-btn-ink:hover { background: #22323f; }
+.ov-chip {
+  display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6); font-size: 11px; font-weight: 700; color: #14202a;
+}
+@keyframes ov-ping { 0% { transform: scale(0.4); opacity: 0.9; } 80%, 100% { transform: scale(1.5); opacity: 0; } }
+.ov-ping::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid currentColor; opacity: 0; animation: ov-ping 2.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+@media (prefers-reduced-motion: reduce) { .ov-ping::after { animation: none; } }

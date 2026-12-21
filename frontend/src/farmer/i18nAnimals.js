@@ -1,0 +1,58 @@
+const TA = {
+  en: {
+    add_species_prompt: 'Which animal? Press 1 for cow, 2 for goat, 3 for sheep, 4 for hen, 5 for buffalo.',
+    add_count_prompt: 'How many {species}? Type the number, then press the green button.',
+    add_confirm: 'You are adding {species}, number {n}. Press the green button to save, or press hash to go back.',
+    add_saved: 'Saved. {species}, number {n}. Press 1 to add more, or hash for the main menu.',
+    add_save: 'Save',
+    add_next: 'Next',
+    add_more: 'Add more',
+    add_menu: 'Main menu',
+    err_bad_count: 'Please type a number greater than zero.',
+    err_save_failed: 'Could not save. Please try again.',
+    sp_cattle: 'Cow',
+    sp_goat: 'Goat',
+    sp_sheep: 'Sheep',
+    sp_poultry: 'Hen',
+    sp_buffalo: 'Buffalo',
+  },
+  hi: {
+    add_species_prompt: 'कौन सा पशु? गाय के लिए 1, बकरी के लिए 2, भेड़ के लिए 3, मुर्गी के लिए 4, भैंस के लिए 5 दबाएं।',
+    add_count_prompt: '{species} कितने हैं? संख्या डालें, फिर हरा बटन दबाएं।',
+    add_confirm: 'आप जोड़ रहे हैं: {species}, संख्या {n}। सेव करने के लिए हरा बटन दबाएं, या वापस जाने के लिए हैश दबाएं।',
+    add_saved: 'सेव हो गया। {species}, संख्या {n}। और जोड़ने के लिए 1 दबाएं, या मुख्य मेनू के लिए हैश दबाएं।',
+    add_save: 'सेव करें',
+    add_next: 'आगे',
+    add_more: 'और जोड़ें',
+    add_menu: 'मुख्य मेनू',
+    err_bad_count: 'कृपया शून्य से बड़ी संख्या डालें।',
+    err_save_failed: 'सेव नहीं हो सका। कृपया फिर कोशिश करें।',
+    sp_cattle: 'गाय',
+    sp_goat: 'बकरी',
+    sp_sheep: 'भेड़',
+    sp_poultry: 'मुर्गी',
+    sp_buffalo: 'भैंस',
+  },
+  bn: {
+    add_species_prompt: 'কোন পশু? গরুর জন্য 1, ছাগলের জন্য 2, ভেড়ার জন্য 3, মুরগির জন্য 4, মহিষের জন্য 5 চাপুন।',
+    add_count_prompt: '{species} কয়টি? সংখ্যাটি লিখুন, তারপর সবুজ বোতাম চাপুন।',
+    add_confirm: 'আপনি যোগ করছেন: {species}, সংখ্যা {n}। সেভ করতে সবুজ বোতাম চাপুন, অথবা পিছনে যেতে হ্যাশ চাপুন।',
+    add_saved: 'সেভ হয়েছে। {species}, সংখ্যা {n}। আরও যোগ করতে 1 চাপুন, অথবা প্রধান মেনুর জন্য হ্যাশ চাপুন।',
+    add_save: 'সেভ করুন',
+    add_next: 'পরবর্তী',
+    add_more: 'আরও যোগ করুন',
+    add_menu: 'প্রধান মেনু',
+    err_bad_count: 'অনুগ্রহ করে শূন্যের চেয়ে বড় একটি সংখ্যা লিখুন।',
+    err_save_failed: 'সেভ করা যায়নি। আবার চেষ্টা করুন।',
+    sp_cattle: 'গরু',
+    sp_goat: 'ছাগল',
+    sp_sheep: 'ভেড়া',
+    sp_poultry: 'মুরগি',
+    sp_buffalo: 'মহিষ',
+  },
+}
+
+export function ta(lang, key, vars = {}) {
+  const raw = (TA[lang] && TA[lang][key]) || TA.en[key] || key
+  return raw.replace(/\{(\w+)\}/g, (_, name) => (vars[name] === undefined ? '' : String(vars[name])))
+}
